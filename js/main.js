@@ -44,16 +44,55 @@
   // Harita: ziyaretçi isteyince yüklenir (gizlilik ve hız için)
   const hb = document.getElementById('haritaYukle');
   const hr = document.getElementById('harita');
-  if (hb && hr) {
-    hb.addEventListener('click', () => {
+  if (hr) {
+    let yuklendi = false;
+    const yukle = () => {
+      if (yuklendi) return; yuklendi = true;
       const f = document.createElement('iframe');
       f.src = hr.dataset.src;
       f.title = 'Büyüknalbant Halı konumu';
       f.loading = 'lazy';
       f.referrerPolicy = 'no-referrer-when-downgrade';
       hr.appendChild(f);
-      hb.disabled = true;
+      if (hb) hb.disabled = true;
+    };
+    if (hb) hb.addEventListener('click', yukle);
+    // Harita görünür alana gelince kendiliğinden açılır
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); yukle(); } }, { rootMargin: '200px' });
+      io.observe(hr);
+    } else { yukle(); }
+  }
+
+  // Nasıl çalışıyoruz: sırayla vurgulanan adımlar
+  const ad = document.querySelector('[data-adimlar]');
+  if (ad) {
+    const lis = [...ad.children];
+    const az = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = -1, durdu = false;
+    const sec = n => {
+      lis.forEach((l, k) => l.classList.toggle('aktif', k === n));
+      ad.style.setProperty('--oran', lis.length > 1 ? n / (lis.length - 1) : 1);
+    };
+    lis.forEach((l, k) => {
+      l.style.setProperty('--d', (k * 140) + 'ms');
+      const tut = () => { durdu = true; i = k; sec(k); };
+      l.addEventListener('mouseenter', tut);
+      l.addEventListener('focus', tut);
+      l.addEventListener('click', tut);
     });
+    ad.addEventListener('mouseleave', () => { durdu = false; });
+    const basla = () => {
+      lis.forEach(l => l.classList.add('gorundu'));
+      if (az) { sec(lis.length - 1); return; }
+      setInterval(() => { if (durdu || document.hidden) return; i = (i + 1) % lis.length; sec(i); }, 2400);
+      i = 0; sec(0);
+    };
+    if (!az) ad.classList.add('js');
+    if ('IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); basla(); } }, { threshold: 0.25 });
+      io2.observe(ad);
+    } else { basla(); }
   }
 
   // Teklif formu → WhatsApp mesajı

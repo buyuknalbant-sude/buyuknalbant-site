@@ -241,3 +241,91 @@ dialog.buyut .kapat{position:fixed;top:14px;right:14px;width:48px;height:48px;bo
   .mobil-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,249,245,.96);backdrop-filter:blur(8px);border-top:1px solid var(--cizgi)}
   .mobil-bar .dugme{min-height:50px;padding:0 10px;font-size:15.5px}
 }
+.yorumlar blockquote.ornek{border:1.5px dashed var(--altin)}
+.ornek-etiket{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--altin-koyu);margin-bottom:10px}
+.yorumlar blockquote.ornek p .yt{font-family:var(--serif);font-weight:500;font-size:inherit;line-height:1.35}
+
+/* Asil tipografi katmanı */
+h1,h2,h3{font-weight:500;letter-spacing:-.005em}
+h1{line-height:1.02}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--altin-koyu)}
+.hero h1 em{color:#e6c97f}
+.ust-baslik{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.giris{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2vw,23px);line-height:1.5;letter-spacing:.005em}
+.hero .giris{max-width:36em;color:#e4efed}
+.dugme{font-weight:600;letter-spacing:.02em}
+.hero-not{letter-spacing:.02em}
+.serit li{font-weight:500;letter-spacing:.01em}
+.rakamlar b{font-weight:500}
+
+/* Tur 2: koyu hero, ortalı başlık, daha dolgun serif, yeni yorum kartları */
+.hero::after{background:linear-gradient(180deg,rgba(6,34,35,.86) 0%,rgba(6,34,35,.80) 45%,rgba(6,34,35,.92) 100%)}
+.hero:not(.kucuk) .kap{text-align:center}
+.hero:not(.kucuk) h1{max-width:16ch;margin-left:auto;margin-right:auto}
+.hero:not(.kucuk) .ust-baslik{justify-content:center}
+.hero:not(.kucuk) .ust-baslik::after{content:"";width:26px;height:2px;background:#e6c97f}
+.hero:not(.kucuk) .giris{margin-left:auto;margin-right:auto;max-width:34em;font-size:clamp(22px,2.5vw,29px);line-height:1.45}
+.hero:not(.kucuk) .hero-dugmeler,.hero:not(.kucuk) .hero-not{justify-content:center}
+.hero h1,.hero .giris{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+h1,h2,h3,h1 em,h2 em,.giris,.rakamlar b,.marka b{font-weight:600}
+.yorumlar p{font-weight:600}
+.yorumlar blockquote,.yorumlar blockquote.ornek{position:relative;border:0;border-radius:22px;padding:34px 28px 26px;background:linear-gradient(160deg,var(--koyu2) 0%,var(--koyu) 100%);box-shadow:var(--golge);display:flex;flex-direction:column;overflow:hidden}
+.yorumlar blockquote::before{content:"\201C";position:absolute;top:-14px;left:20px;font:700 120px/1 var(--serif);color:var(--altin);opacity:.35}
+.yorumlar blockquote::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--altin),transparent)}
+.yorumlar blockquote p{position:relative;color:#f4ecd9;font-size:22px;line-height:1.4;margin:10px 0 22px;flex:1}
+.yorumlar cite{display:flex;flex-direction:column;gap:2px;padding-top:16px;border-top:1px solid rgba(230,201,127,.25)}
+.yorumlar cite b{font:600 16px var(--sans);color:#e6c97f;letter-spacing:.02em}
+.yorumlar cite span{font-size:13.5px;color:#a9c8c4;letter-spacing:.06em;text-transform:uppercase}
+.yorumlar .ornek-etiket{position:absolute;top:14px;right:16px;margin:0;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.4);text-transform:uppercase}
+.yorum-not{margin-top:18px;font-size:13px;color:var(--yazi2);text-align:center}
+
+/* Tur 3: gerçek yorumlar */
+.yorumlar time{display:block;margin-top:6px;font-size:12.5px;letter-spacing:.04em;color:rgba(230,201,127,.75)}
+@media (min-width:861px){.yorumlar blockquote:last-child:nth-child(3n+1){grid-column:1/-1}.yorumlar blockquote:last-child:nth-child(3n+1) p{max-width:46em}}
+
+/* Tur 4: etkileşimli adımlar + harita */
+.adimlar-etkin{position:relative;gap:22px}
+.adimlar-etkin::before,.adimlar-etkin::after{content:"";position:absolute;top:62px;left:7%;height:2px;border-radius:2px;z-index:0}
+.adimlar-etkin::before{right:7%;background:var(--cizgi)}
+.adimlar-etkin::after{width:calc(86% * var(--oran,0));background:linear-gradient(90deg,var(--altin-koyu),var(--altin));transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.adimlar-etkin li{z-index:1;padding:30px 24px 28px;cursor:pointer;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s,opacity .6s}
+.adimlar-etkin li::before{display:none}
+.adimlar-etkin li::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--altin);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.adim-ikon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--koyu);color:#e6c97f;margin-bottom:18px;box-shadow:0 0 0 6px var(--zemin);transition:background .35s,color .35s,transform .35s}
+.adim-ikon svg{width:28px;height:28px}
+.adim-no{position:absolute;top:14px;right:18px;font:600 46px/1 var(--serif);color:rgba(12,58,59,.07);transition:color .35s}
+.adimlar-etkin b{font:600 24px/1.2 var(--serif);margin-bottom:8px}
+.adimlar-etkin .adim-metin{display:block;color:var(--yazi2);font-size:15px;line-height:1.6}
+.adimlar-etkin li:hover,.adimlar-etkin li:focus-visible,.adimlar-etkin li.aktif{transform:translateY(-8px);border-color:rgba(201,162,75,.6);box-shadow:var(--golge);outline:none}
+.adimlar-etkin li:hover::after,.adimlar-etkin li:focus-visible::after,.adimlar-etkin li.aktif::after{transform:scaleX(1)}
+.adimlar-etkin li:hover .adim-ikon,.adimlar-etkin li:focus-visible .adim-ikon,.adimlar-etkin li.aktif .adim-ikon{background:var(--altin);color:#fff;transform:scale(1.06)}
+.adimlar-etkin li:hover .adim-no,.adimlar-etkin li:focus-visible .adim-no,.adimlar-etkin li.aktif .adim-no{color:rgba(201,162,75,.35)}
+.adimlar-etkin.js li{opacity:0;transform:translateY(26px);transition-delay:var(--d,0ms)}
+.adimlar-etkin.js li.gorundu{opacity:1;transform:none}
+.adimlar-etkin.js li.gorundu.aktif,.adimlar-etkin.js li.gorundu:hover,.adimlar-etkin.js li.gorundu:focus-visible{transform:translateY(-8px);transition-delay:0ms}
+.adim-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;font:600 21px var(--serif);color:var(--koyu);text-align:center}
+@media (max-width:900px){.adimlar-etkin::before,.adimlar-etkin::after{display:none}}
+.harita-ac{position:absolute;left:12px;bottom:12px;z-index:3;display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--koyu);font-weight:700;font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.harita-ac svg{width:16px;height:16px}
+.harita iframe{z-index:2}
+
+/* ---- Marka: altın varak logo ve yazı ---- */
+.marka{gap:14px}
+.marka img{width:58px;height:58px;padding:3px;border-radius:50%;object-fit:cover;
+  background:linear-gradient(135deg,#7a5718 0%,#e8cc7f 28%,#a67a26 52%,#f3dc98 72%,#8a6420 100%);
+  box-shadow:0 0 0 1px rgba(122,87,24,.35),0 6px 18px -6px rgba(122,87,24,.55);transition:transform .4s ease}
+.marka:hover img{transform:rotate(-6deg) scale(1.04)}
+.marka b{font-size:28px;font-weight:700;letter-spacing:.6px;line-height:1.02;
+  background:linear-gradient(100deg,#7a5718 0%,#b8892f 20%,#e8cc7f 34%,#a67a26 50%,#d4b062 66%,#8a6420 82%,#c9a24b 100%);
+  background-size:220% 100%;background-position:0% 50%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 1px 1px rgba(90,60,10,.35));
+  animation:altinParilti 7s ease-in-out infinite}
+.marka small{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--koyu);margin-top:5px}
+.alt .marka b{filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));
+  background-image:linear-gradient(100deg,#b8892f 0%,#e8cc7f 22%,#fff1c4 36%,#c9a24b 52%,#f0d891 68%,#b68a35 84%,#e6c97f 100%)}
+.alt .marka small{color:#cdb57a}
+@keyframes altinParilti{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.marka b{animation:none}.marka:hover img{transform:none}}
+@media (max-width:640px){.marka img{width:46px;height:46px;padding:2px}.marka b{font-size:21px}.marka small{font-size:10px;letter-spacing:.12em}}
+@media (min-width:961px) and (max-width:1180px){.marka b{font-size:23px}.marka small{letter-spacing:.1em}.menu a{padding:10px 9px}}
