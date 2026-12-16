@@ -329,3 +329,27 @@ h1,h2,h3,h1 em,h2 em,.giris,.rakamlar b,.marka b{font-weight:600}
 @media (prefers-reduced-motion:reduce){.marka b{animation:none}.marka:hover img{transform:none}}
 @media (max-width:640px){.marka img{width:46px;height:46px;padding:2px}.marka b{font-size:21px}.marka small{font-size:10px;letter-spacing:.12em}}
 @media (min-width:961px) and (max-width:1180px){.marka b{font-size:23px}.marka small{letter-spacing:.1em}.menu a{padding:10px 9px}}
+
+/* ---- Kış kampanyası + hadis ---- */
+.kampanya-hadis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:stretch;
+  background:linear-gradient(125deg,#b8913f 0%,#d6b466 45%,#e8cf8e 100%);position:relative;overflow:hidden}
+.kampanya-hadis::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.35),transparent 45%),radial-gradient(circle at 90% 110%,rgba(122,87,24,.25),transparent 50%)}
+.kampanya-metin{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.kampanya-ust{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#4a3410;margin-bottom:12px}
+.kampanya-ust::before{content:"";width:26px;height:2px;background:#4a3410}
+.kampanya-hadis h2{font-size:clamp(32px,4.2vw,50px);line-height:1.05;margin:0 0 14px;color:#1b1404}
+.kampanya-hadis h2 em{font-style:italic;color:#0c3a3b}
+.kampanya-hadis p{font-size:clamp(16.5px,1.5vw,18.5px);line-height:1.6;color:#2a1f08;margin:0 0 26px;max-width:52ch}
+.hadis{position:relative;margin:0;padding:clamp(28px,3.5vw,40px);border-radius:var(--r);
+  background:linear-gradient(160deg,var(--koyu2) 0%,var(--koyu) 100%);color:#f4ecd9;
+  box-shadow:0 24px 50px -24px rgba(12,58,59,.75),inset 0 0 0 1px rgba(230,201,127,.35);
+  display:flex;flex-direction:column;justify-content:center}
+.hadis::before{content:"\201C";position:absolute;top:-6px;left:22px;font-family:var(--serif);font-size:110px;line-height:1;color:#e6c97f;opacity:.85}
+.hadis::after{content:"";position:absolute;left:clamp(28px,3.5vw,40px);right:clamp(28px,3.5vw,40px);bottom:18px;height:1px;background:linear-gradient(90deg,transparent,#e6c97f,transparent)}
+.hadis blockquote{margin:0}
+.hadis blockquote p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(21px,2.1vw,26px);line-height:1.4;color:#fbf3de;margin:14px 0 20px;max-width:none}
+.hadis figcaption{display:flex;flex-direction:column;gap:3px;padding-bottom:8px}
+.hadis figcaption b{font-family:var(--serif);font-size:19px;font-weight:600;color:#e6c97f;letter-spacing:.3px}
+.hadis figcaption span{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a9c4bf}
+@media (max-width:860px){.kampanya-hadis{grid-template-columns:minmax(0,1fr)}}
